@@ -12,7 +12,7 @@
 
 1. Wire TRIG to BCM 4, ECHO to BCM 17, and supply the sensor with 5 V (use a safe level shifter on the echo line).
 2. From the `RANGER` directory, run `python3 ranger.py`.
-3. The console refreshes every 0.1 s with the measured distance in centimetres. Press `Ctrl+C` to exit; GPIO pins auto-clean up.
+3. The console reports centimetres. A missing echo edge times out after 50 ms and the demo retries after a short pause. Press `Ctrl+C` to exit; GPIO pins auto-clean up.
 
 ## RFID (MFRC522)
 
@@ -20,7 +20,7 @@
 2. Install requirements and then run from the `RFID` directory:
    - Read an existing tag: `python3 read.py`
    - Write text to a tag: `python3 write.py`
-   - Exercise byte read/write loop: `python3 reading_writing.py`
+   - Compare text and byte reads without writing: `python3 reading_writing.py`
 3. Each script cleans up GPIO after completion; press `Ctrl+C` to break the looped demo.
 
 ## TEMP (DHT11 sensor)

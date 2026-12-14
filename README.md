@@ -1,13 +1,14 @@
-# IoT
+# IoT labs
 
-A collection of Internet of Things lab exercises covering sensors, RFID, and signal processing workflows. The repository is organised into lab modules inside the LABS directory.
+Start with the lab that matches your hardware. Run the Python checks below on a laptop before connecting a Raspberry Pi.
 
-## Repository structure
+| Lab | Entry points | What to check |
+| --- | --- | --- |
+| [1 · Sensors and RFID](LABS/LAB1/README.md) | Range, temperature and tag demos | Confirm GPIO numbering and run one demo at a time. The range and temperature demos both use BCM 17. |
+| [2 · Modulation](LABS/LAB2/README.md) | [Flowgraphs](LABS/LAB2/GRC/) and [BER plot](LABS/LAB2/BER_Plots.py) | Edit the GNU Radio graphs at the source. The standalone plot uses recorded arrays. |
+| [5 · MQTT check-in](LABS/LAB5/) | [Pi reader](LABS/LAB5/Lab5_PI.py), [desktop counter](LABS/LAB5/Lab5_PC.py) and Node-RED flow | Use synthetic names and tags only. The sample broker and topics are public. A check-in message does not establish identity. |
+| [6 · Network exercises](LABS/LAB6/) | Socket and cryptography coursework | Keep demonstrations isolated from real traffic and private data. |
 
-- LABS/LAB1/RANGER – ultrasonic range finder examples built around the HC-SR04 sensor with reusable helper library code.
-- LABS/LAB1/RFID – MFRC522-based RFID reader demos, including scripts for reading and writing tags plus dependency requirements.
-- LABS/LAB1/TEMP – DHT11 temperature and humidity sensor scripts with a lightweight driver module.
-- LABS/LAB2/GRC – GNU Radio Companion flowgraphs and related assets for the second lab series.
+## Offline checks
 
-Each lab folder contains self-contained Python modules or GNU Radio project files. Runtime setup notes live in [LABS/LAB1/README.md](LABS/LAB1/README.md) and [LABS/LAB2/README.md](LABS/LAB2/README.md).
-
+From the repository root, run `python3 -m unittest discover -s tests -v` with Python 3.10 or later. The tests use a simulated GPIO interface and clock. They cover distance conversion, missing echoes, recovery, and temperature demo startup. Run the [Lab 1 checks](LABS/LAB1/README.md) on the Pi to verify real timing and wiring.

@@ -33,26 +33,23 @@ class HCSR04:
         # print("sensor is ready")
         self.__initialized = True
 
-    def measure_distance(self):
-        if self.__initialized == False:
+    def _wait_for_level(self, level, timeout):
+        deadline = time.monotonic() + timeout
+        while GPIO.input(self.ECHO_pin) != level:
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"Echo did not reach level {level}")
+        return time.monotonic()
+
+    def measure_distance(self, timeout=0.05):
+        """Return centimetres or raise TimeoutError after a missing echo edge."""
+        if not self.__initialized:
             self.init_HCSR04()
 
-        # send a 10usec gate signal to Trig
         GPIO.output(self.TRIG_pin, True)
         time.sleep(0.00001)
         GPIO.output(self.TRIG_pin, False)
 
-        # when the wave is sent, ECHO reads 1
-        pulse_start = time.time()
-        while GPIO.input(self.ECHO_pin) == 0:
-            pulse_start = time.time()
-
-        # when the wave is heard, ECHO reads 0
-        pulse_end = time.time()
-        while GPIO.input(self.ECHO_pin) == 1:
-            pulse_end = time.time()
-
-        pulse_travel_time = pulse_end - pulse_start
-        distance = pulse_travel_time * self.SOUND_SPEED / 2 # in unit cm
+        pulse_start = self._wait_for_level(1, timeout)
+        pulse_end = self._wait_for_level(0, timeout)
         time.sleep(0.080)
-        return distance
+        return (pulse_end - pulse_start) * self.SOUND_SPEED / 2

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 
 import RPi.GPIO as GPIO
-from TEMP.DHT11_lib import DHT11
+if __package__:
+    from .DHT11_lib import DHT11
+else:
+    from DHT11_lib import DHT11
 import time
 import datetime
 import sys
