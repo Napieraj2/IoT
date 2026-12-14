@@ -31,3 +31,6 @@ Thumbs.db
 # IDE settings
 .idea/
 .vscode/
+
+# Private Rederive practice notes
+/.rederive/
